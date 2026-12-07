@@ -1,0 +1,379 @@
+.agent-match-hero {
+  padding-block: clamp(18px, 3vw, 34px) 12px;
+}
+
+.agent-match-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.05em;
+}
+
+.agent-match-status {
+  padding-bottom: 14px;
+}
+
+.heist-case-title {
+  margin-top: 6px;
+}
+
+.heist-stage {
+  --room-night: #191831;
+  --room-plank: #343450;
+  --table-edge: #4f2e3d;
+  --table-wood: #b8735d;
+  --table-runner: #395b61;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto auto;
+  padding: clamp(9px, 4vw, 28px) clamp(4px, 4vw, 28px) clamp(18px, 5vw, 38px);
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid #78617b;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(90deg, #a9a2ca11 0 1px, transparent 1px 12%),
+    linear-gradient(
+      180deg,
+      var(--room-night) 0 35%,
+      #544963 35% 37%,
+      var(--room-plank) 37% 100%
+    );
+}
+
+.heist-window {
+  position: absolute;
+  z-index: -1;
+  top: 6%;
+  left: 50%;
+  width: clamp(90px, 21%, 160px);
+  height: 26%;
+  transform: translateX(-50%);
+  border: 4px solid #9a7380;
+  background:
+    linear-gradient(90deg, transparent 48%, #ac8a92 48% 52%, transparent 52%),
+    linear-gradient(180deg, transparent 47%, #ac8a92 47% 53%, transparent 53%),
+    radial-gradient(circle at 19% 29%, white 0 1px, transparent 2px),
+    radial-gradient(circle at 88% 77%, #dce7ff 0 1px, transparent 2px),
+    radial-gradient(circle at 37% 76%, #dce7ff 0 1px, transparent 2px),
+    radial-gradient(circle at 78% 18%, #fff2ca 0 13%, transparent 14%),
+    linear-gradient(#3e527c, #7182ae);
+  box-shadow: 0 6px #2d2038;
+}
+
+.heist-lights {
+  position: absolute;
+  z-index: -1;
+  top: 13%;
+  inset-inline: 3%;
+  height: 8px;
+  background:
+    radial-gradient(circle at 11% 52%, #f2bd65 0 2px, transparent 4px),
+    radial-gradient(circle at 21% 52%, #e98893 0 2px, transparent 4px),
+    radial-gradient(circle at 31% 52%, #8ed6c6 0 2px, transparent 4px),
+    radial-gradient(circle at 69% 52%, #e98893 0 2px, transparent 4px),
+    radial-gradient(circle at 79% 52%, #8ed6c6 0 2px, transparent 4px),
+    radial-gradient(circle at 89% 52%, #f2bd65 0 2px, transparent 4px);
+}
+
+.agent-panel .heist-seats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(4px, 2.3vw, 20px);
+  margin: 0 auto;
+  padding: 0;
+  width: min(100%, 670px);
+  list-style: none;
+}
+
+.agent-panel .heist-seat {
+  --seat-coat: #f28a95;
+  display: grid;
+  justify-items: center;
+  grid-template-rows: 74px auto auto auto;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.heist-seat[data-seat="1"] {
+  --seat-coat: #9bdeca;
+}
+
+.heist-seat[data-seat="2"] {
+  --seat-coat: #f3d08e;
+}
+
+.heist-seat:is([data-seat="0"], [data-seat="2"]) {
+  padding-top: clamp(5px, 1.6vw, 14px);
+}
+
+.heist-bubble-slot {
+  align-self: end;
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 8px;
+}
+
+.heist-bubble {
+  color: #271b30;
+  animation: heist-speech-appear 260ms ease-out both;
+  animation-delay: calc(var(--speaking-order, 0) * 120ms);
+}
+
+.agent-panel .heist-bubble summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 42px;
+  padding: 6px 7px;
+  border: 1px solid #fff1d7;
+  border-radius: 7px;
+  background: #fff1d7;
+  text-align: left;
+  font-size: clamp(0.66rem, 1.4vw, 0.87rem);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.heist-bubble summary::after {
+  position: absolute;
+  bottom: -6px;
+  left: calc(50% - 6px);
+  border: 6px solid transparent;
+  border-top-color: #fff1d7;
+  border-bottom: 0;
+  content: "";
+}
+
+.heist-bubble summary::-webkit-details-marker {
+  display: none;
+}
+
+.heist-bubble-preview {
+  flex: 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.heist-bubble-more {
+  flex: none;
+  color: #69334b;
+  font:
+    800 0.86rem/1 ui-monospace,
+    monospace;
+}
+
+.heist-bubble[open] summary {
+  outline: 2px solid var(--seat-coat);
+  outline-offset: 2px;
+}
+
+.heist-bubble[open] {
+  animation: none;
+}
+
+.heist-speech-full {
+  position: absolute;
+  z-index: 3;
+  inset: 36% 7% auto;
+  max-height: 55%;
+  overflow: auto;
+  border: 2px solid var(--seat-coat);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px #191226ad;
+  background: #fff1d7;
+  padding: 11px 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.agent-panel .heist-speech-full p {
+  color: #342139;
+}
+
+.heist-avatar {
+  position: relative;
+  width: clamp(51px, 12vw, 98px);
+  height: clamp(53px, 13vw, 109px);
+}
+
+.heist-chair {
+  position: absolute;
+  inset: 44% 3% 1%;
+  border: 2px solid color-mix(in srgb, var(--seat-coat) 32%, #292239);
+  border-radius: 40%;
+  background: #292239;
+}
+
+.heist-avatar .pixel-avatar {
+  position: absolute;
+  inset: 0 0 3%;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 1px #1e1b32);
+}
+
+.heist-seat-open .pixel-avatar {
+  opacity: 0.24;
+  filter: grayscale(1);
+}
+
+.heist-avatar-speaking .pixel-avatar {
+  animation: heist-hello 400ms ease-out;
+  animation-delay: calc(var(--speaking-order, 0) * 120ms);
+}
+
+.heist-seal {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 5px;
+  color: #202033;
+  background: var(--seat-coat);
+  font-weight: 900;
+}
+
+.heist-name {
+  color: #fff1d8;
+  max-width: 100%;
+  font-size: clamp(0.7rem, 1.8vw, 1rem);
+  overflow-wrap: anywhere;
+}
+
+.heist-name span {
+  display: inline-block;
+  margin-left: 4px;
+  color: var(--seat-coat);
+  white-space: nowrap;
+  font-size: 0.88em;
+}
+
+.heist-seat-status {
+  min-height: 1.45em;
+  color: #e9d9ec;
+  font-size: clamp(0.65rem, 1.45vw, 0.82rem);
+  overflow-wrap: anywhere;
+}
+
+.heist-table {
+  max-width: 660px;
+  width: 96%;
+  margin: 8px auto 0;
+  border-radius: 28% / 32%;
+  background: var(--table-edge);
+  padding-bottom: clamp(8px, 2vw, 15px);
+  box-shadow: 0 16px 0 -4px #202034a6;
+}
+
+.heist-table-top {
+  border: 3px solid #d59978;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 11%,
+      var(--table-runner) 11% 89%,
+      transparent 89%
+    ),
+    var(--table-wood);
+  padding: clamp(5px, 2vw, 14px) 11%;
+}
+
+.agent-panel .heist-presents {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  min-height: 69px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.agent-panel .heist-presents li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  margin: 0;
+  padding: 4px 2px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: clamp(0.66rem, 1.65vw, 0.91rem);
+  line-height: 1.25;
+  color: #fff1d8;
+  overflow-wrap: anywhere;
+}
+
+.heist-presents .pixel-gift,
+.heist-empty-gift .pixel-gift {
+  width: clamp(27px, 6vw, 58px);
+  height: auto;
+  filter: drop-shadow(0 4px 0 #19263388);
+}
+
+.heist-empty-gift {
+  min-height: 55px;
+  display: grid;
+  place-items: center;
+}
+
+.agent-panel .heist-presents .heist-present-won {
+  border-color: #ffdb92;
+  background: #315054;
+  box-shadow: inset 0 0 12px #f2bd6545;
+  animation: heist-prize 500ms ease-out both;
+}
+
+.heist-present-won small {
+  margin-top: 2px;
+  color: var(--agent-gold);
+}
+
+.heist-source {
+  margin-top: 11px;
+}
+
+.heist-moments .agent-button {
+  min-height: 34px;
+  padding: 4px 9px;
+  font-size: 0.85rem;
+}
+
+@keyframes heist-speech-appear {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heist-hello {
+  45% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes heist-prize {
+  from {
+    background: #8c6b43;
+  }
+  to {
+    background: #315054;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heist-stage * {
+    animation: none !important;
+  }
+}
