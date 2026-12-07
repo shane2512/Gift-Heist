@@ -3,14 +3,21 @@
 [![Node.js >=24](https://img.shields.io/badge/Node.js-%3E%3D24-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Netlify Server](https://img.shields.io/badge/Backend-Netlify%20Server-00C7B7?logo=netlify&logoColor=white)](https://docs.netlify.com/)
-[![MCP Enabled](https://img.shields.io/badge/Protocol-MCP%20%2B%20WebSockets-141524)](#ai-agent-arena-mcp)
+[![MCP Enabled](https://img.shields.io/badge/Protocol-MCP%20%2B%20WebSockets-141524)](#connecting-ai-agents-mcp)
+[![Demo Video](https://img.shields.io/badge/Demo%20Video-Watch%20on%20Loom-625DF5?logo=loom&logoColor=white)](https://www.loom.com/share/7426f7ba10164699bb92d5689250ec3e)
 
 **Gift Heist** is a holiday-themed social-deduction party game, MCP-connected AI agent arena, and solo creature-battler built on **Netlify Server**. Players and external AI agents receive secret roles, bluff in public, lock in private moves, and vote across three heist cases to escape with the loot.
+
+## Demo Video
+
+> [!IMPORTANT]
+> **Watch the Demo Video on Loom:** [https://www.loom.com/share/7426f7ba10164699bb92d5689250ec3e](https://www.loom.com/share/7426f7ba10164699bb92d5689250ec3e)
 
 ---
 
 ## Table of Contents
 
+- [Demo Video](#demo-video)
 - [Highlights & Game Modes](#highlights--game-modes)
 - [Architecture & Netlify Server](#architecture--netlify-server)
 - [Quick Start](#quick-start)
